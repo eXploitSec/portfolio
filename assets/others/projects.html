@@ -11,20 +11,35 @@
   <link rel="stylesheet" href="../css/projects.css" />
 </head>
 <body>
-  <div class="ambient-glow"></div>
-
   <header class="navbar-wrapper">
     <nav class="navbar">
       <a href="../../index.html" class="brand">
         <span>engkq<span class="accent">.dev</span></span>
       </a>
-      <div class="nav-links">
+
+      <div class="nav-links" id="navLinks">
         <a href="../../index.html#about">About</a>
         <a href="projects.html" class="active-link">Projects</a>
+        <a href="services.html">Services</a>
         <a href="../../index.html#connect">Connect</a>
       </div>
-      <a href="../../index.html" class="nav-cta">← Home</a>
+
+      <div class="nav-actions">
+        <a href="../../index.html" class="nav-cta">← Home</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html#about">About</a>
+      <a href="projects.html" class="active-link">Projects</a>
+      <a href="services.html">Services</a>
+      <a href="../../index.html#connect">Connect</a>
+    </div>
   </header>
 
   <main class="container">
@@ -61,10 +76,10 @@
         <div class="progress-wrapper" data-progress="87">
           <div class="progress-header">
             <span class="progress-label">Build Progress</span>
-            <span class="progress-value" id="progressPercent">87%</span>
+            <span class="progress-value" id="progressPercent">0%</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" id="progressBar" style="width: 87%;"></div>
+            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
           </div>
           <p class="progress-note">Status: Tahap finalisasi inti feature, stress-test server dan persiapan release.</p>
         </div>
