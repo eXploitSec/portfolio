@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Engkq</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/index.css" />
+  <link rel="stylesheet" href="../css/projects.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="../../index.html" class="brand">
+        <span>engkq<span class="accent">.dev</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../../index.html#about">About</a>
+        <a href="projects.html" class="active-link">Projects</a>
+        <a href="../../index.html#connect">Connect</a>
+      </div>
+      <a href="../../index.html" class="nav-cta">← Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="projects-hero reveal">
+      <span class="card-tag">PROJECTS & ONGOING WORK</span>
+      <h1>Things I'm <span class="gradient-text">Building</span>.</h1>
+      <p class="hero-desc">
+        Fokus utama project development dan server game yang sedang dikerjakan saat ini.
+      </p>
+    </section>
+
+    <section class="section reveal">
+      <div class="main-project-card">
+        <div class="project-badge-row">
+          <span class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>In Active Development</span>
+          </span>
+          <span class="mono-tag">SERVER GAME SA-MP</span>
+        </div>
+
+        <div class="project-title-group">
+          <img src="../img/logo.png" alt="Chronicles Roleplay Logo" class="project-server-logo" onerror="this.style.display='none'" />
+          <div>
+            <h2>Chronicles Roleplay</h2>
+            <p class="project-subtitle">Grand Theft Auto: San Andreas Multiplayer Server</p>
+          </div>
+        </div>
+
+        <p class="project-summary">
+          Sedang membangun server game SA-MP bernama <strong>Chronicles Roleplay</strong> - merancang system gameplay roleplay yang imersif, manajemen database pemain, optimasi server berbasis Linux, serta keamanan anti-cheat dan anti-exploit.
+        </p>
+
+        <div class="progress-wrapper" data-progress="87">
+          <div class="progress-header">
+            <span class="progress-label">Build Progress</span>
+            <span class="progress-value" id="progressPercent">87%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar" style="width: 87%;"></div>
+          </div>
+          <p class="progress-note">Status: Tahap finalisasi inti feature, stress-test server dan persiapan release.</p>
+        </div>
+
+        <div class="project-tags">
+          <span>SA-MP Server</span>
+          <span>Pawn Scripting</span>
+          <span>Linux Hosting</span>
+          <span>MySQL</span>
+          <span>Server Security</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Engkq. Crafted with care.</p>
+    <button id="backToTop" class="top-btn">Back to top ↑</button>
+  </footer>
+
+  <script src="../js/index.js"></script>
+  <script src="../js/projects.js"></script>
+</body>
+</html>
