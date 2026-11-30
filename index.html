@@ -10,25 +10,38 @@
   <link rel="stylesheet" href="assets/css/index.css" />
 </head>
 <body>
-  <div class="ambient-glow"></div>
-
-  <!-- Adaptive Navbar -->
   <header class="navbar-wrapper">
     <nav class="navbar">
       <a href="index.html" class="brand">
         <span>engkq<span class="accent">.dev</span></span>
       </a>
-      <div class="nav-links">
+
+      <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="assets/others/projects.html">Projects</a>
+        <a href="assets/others/services.html">Services</a>
         <a href="#connect">Connect</a>
       </div>
-      <a href="mailto:engkqcommunity@gmail.com" class="nav-cta">Say Hi ↗</a>
+
+      <div class="nav-actions">
+        <a href="mailto:engkqcommunity@gmail.com" class="nav-cta">Say Hi ↗</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="assets/others/projects.html">Projects</a>
+      <a href="assets/others/services.html">Services</a>
+      <a href="#connect">Connect</a>
+    </div>
   </header>
 
   <main class="container">
-    <!-- Hero Section (Tanpa Monogram E.) -->
     <section class="hero reveal">
       <div class="hero-content">
         <div class="status-pill">
@@ -44,13 +57,6 @@
         <p class="hero-desc">
           Seorang programmer & cybersecurity enthusiast yang senang mengeksplorasi system Linux, merancang web apps dan membangun server game SA-MP.
         </p>
-
-        <div class="hero-buttons">
-          <a href="assets/others/projects.html" class="btn btn-primary">Explore Projects ↗</a>
-          <a href="https://rizkimuhamadadam.web.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            rizkimuhamadadam.web.id ↗
-          </a>
-        </div>
       </div>
     </section>
 
@@ -136,7 +142,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer container">
     <p>© <span id="year"></span> Engkq. Crafted with care.</p>
     <button id="backToTop" class="top-btn">Back to top ↑</button>
