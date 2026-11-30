@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
   const progressWrapper = document.querySelector('.progress-wrapper');
   const progressBar = document.getElementById('progressBar');
@@ -14,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     progressBar.style.width = `${target}%`;
 
     let current = 0;
-    const duration = 1100;
+    const duration = 1000;
     const stepTime = Math.max(Math.floor(duration / target), 12);
 
     const timer = setInterval(() => {

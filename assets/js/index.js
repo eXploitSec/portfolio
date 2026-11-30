@@ -1,16 +1,23 @@
+
 document.addEventListener('DOMContentLoaded', () => {
-    
-  const navbarWrapper = document.querySelector('.navbar-wrapper');
-  function handleNavbarScroll() {
-    if (!navbarWrapper) return;
-    if (window.scrollY > 24) {
-      navbarWrapper.classList.add('scrolled');
-    } else {
-      navbarWrapper.classList.remove('scrolled');
-    }
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
-  handleNavbarScroll();
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
 
   const yearEl = document.getElementById('year');
   if (yearEl) {
@@ -41,9 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.05, rootMargin: '0px 0px -50px 0px' }
   );
-
   reveals.forEach((el) => observer.observe(el));
 
   const backToTopBtn = document.getElementById('backToTop');
