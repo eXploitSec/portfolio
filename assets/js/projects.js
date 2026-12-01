@@ -1,53 +1,58 @@
 document.addEventListener('DOMContentLoaded', () => {
   const progressWrapper = document.querySelector('.progress-wrapper');
-  if (!progressWrapper) return;
-
-  const targetProgress = parseInt(progressWrapper.getAttribute('data-progress'), 10) || 0;
   const circularBar = document.getElementById('circularBar');
   const progressPercent = document.getElementById('progressPercent');
-  if (!circularBar || !progressPercent) return;
+  if (!progressWrapper || !circularBar || !progressPercent) return;
 
-  const radius = circularBar.r.baseVal.value;
+  const rawProgress = Number.parseInt(progressWrapper.dataset.progress, 10);
+  const targetProgress = Number.isFinite(rawProgress)
+    ? Math.min(100, Math.max(0, rawProgress))
+    : 0;
+  const radius = circularBar.r.baseVal.value || 50;
   const circumference = 2 * Math.PI * radius;
-  circularBar.style.strokeDasharray = circumference;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const setProgress = (percent) => {
-    const offset = circumference - (percent / 100) * circumference;
-    circularBar.style.strokeDashoffset = offset;
-    progressPercent.textContent = `${percent}%`;
+  circularBar.style.strokeDasharray = `${circumference}`;
+  circularBar.style.strokeDashoffset = `${circumference}`;
+
+  const renderProgress = (value) => {
+    const progress = Math.min(100, Math.max(0, value));
+    circularBar.style.strokeDashoffset = `${circumference * (1 - progress / 100)}`;
+    progressPercent.textContent = `${Math.round(progress)}%`;
   };
 
-  let animated = false;
-  const startAnimation = () => {
-    if (animated) return;
-    animated = true;
-    const duration = 1100;
-    const startTime = performance.now();
+  let started = false;
+  const animateProgress = () => {
+    if (started) return;
+    started = true;
 
-    const animate = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const currentVal = Math.round(eased * targetProgress);
-      setProgress(currentVal);
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
+    if (reducedMotion) {
+      renderProgress(targetProgress);
+      return;
+    }
+
+    const duration = 1900;
+    const start = performance.now();
+
+    const frame = (now) => {
+      const ratio = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - ratio, 4);
+      renderProgress(targetProgress * eased);
+      if (ratio < 1) requestAnimationFrame(frame);
     };
-    requestAnimationFrame(animate);
+
+    requestAnimationFrame(frame);
   };
 
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reducedMotion) {
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          startAnimation();
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
+      if (entries.some((entry) => entry.isIntersecting)) {
+        animateProgress();
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
     observer.observe(progressWrapper);
   } else {
-    startAnimation();
+    animateProgress();
   }
 });
