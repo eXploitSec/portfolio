@@ -29,16 +29,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateNavbar();
 
+  let isAnimating = false;
+
   const toggleMenu = (forceState) => {
-    if (!menuToggle || !mobileMenu) return;
+    if (!menuToggle || !mobileMenu || isAnimating) return;
+    
     const isOpen = typeof forceState === 'boolean'
       ? forceState
       : !mobileMenu.classList.contains('open');
 
-    menuToggle.classList.toggle('open', isOpen);
-    mobileMenu.classList.toggle('open', isOpen);
-    body.classList.toggle('menu-open', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    isAnimating = true;
+
+    if (isOpen) {
+      body.classList.add('menu-open');
+      menuToggle.classList.add('open');
+      mobileMenu.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      
+      setTimeout(() => {
+        isAnimating = false;
+      }, 500);
+    } else {
+      menuToggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      body.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 500);
+    }
   };
 
   if (menuToggle && mobileMenu) {
