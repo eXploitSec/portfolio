@@ -7,43 +7,50 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <link rel="icon" type="image/jpg" sizes="32x32" href="assets/img/20261107_172139.jpg">
-  <link rel="icon" type="image/jpg" sizes="16x16" href="assets/img/20261107_172139.jpg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/20261107_172139.jpg">
   <link rel="stylesheet" href="assets/css/index.css" />
 </head>
 <body>
-  <header class="navbar-wrapper">
-    <nav class="navbar">
-      <a href="index.html" class="brand">
-        <span>engkq<span class="accent">.dev</span></span>
-      </a>
+  <div class="glass-orb orb-1"></div>
+  <div class="glass-orb orb-2"></div>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="assets/others/projects.html">Projects</a>
-        <a href="assets/others/services.html">Services</a>
-        <a href="#connect">Connect</a>
+  <div class="navbar-container">
+    <header class="navbar-wrapper" id="navbarWrapper">
+      <nav class="navbar">
+        <a href="index.html" class="brand">
+          <span>engkq<span class="accent">.dev</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="index.html#about" class="active-link">About</a>
+          <a href="assets/others/projects.html">Projects</a>
+          <a href="assets/others/services.html">Services</a>
+          <a href="index.html#connect">Connect</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+          <span class="mobile-menu-category">MENU NAVIGASI</span>
+          <a href="index.html#about">About Me</a>
+          <a href="assets/others/projects.html">Projects</a>
+          <a href="assets/others/services.html">Services</a>
+          <a href="index.html#connect">Get in Touch</a>
+          
+          <div class="mobile-menu-footer">
+            <a href="mailto:engkqcommunity@gmail.com" class="nav-cta mobile-cta">Say Hi ↗</a>
+          </div>
+        </div>
       </div>
-
-      <div class="nav-actions">
-        <a href="mailto:engkqcommunity@gmail.com" class="nav-cta">Say Hi ↗</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#about">About</a>
-      <a href="assets/others/projects.html">Projects</a>
-      <a href="assets/others/services.html">Services</a>
-      <a href="#connect">Connect</a>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main class="container">
     <section class="hero reveal">
@@ -126,7 +133,7 @@
             <span class="arrow">↗</span>
           </a>
 
-          <a href="https://github.com/engkqq" target="_blank" rel="noopener noreferrer" class="social-item">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-item">
             <div>
               <strong>GitHub</strong>
               <span>Rizki Muhamad Adam</span>
@@ -134,7 +141,7 @@
             <span class="arrow">↗</span>
           </a>
 
-          <a href="https://linkedin.com/comingsoon" target="_blank" rel="noopener noreferrer" class="social-item">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-item">
             <div>
               <strong>LinkedIn</strong>
               <span>Connect with LinkedIn</span>
