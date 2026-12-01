@@ -1,4 +1,3 @@
-
 .services-hero {
   padding: 5rem 0 3rem;
 }
@@ -28,7 +27,10 @@
   border-radius: 20px;
   padding: 2rem;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -37,7 +39,7 @@
 .service-card:hover {
   border-color: var(--border-hover);
   box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   background: var(--card-hover);
 }
 
@@ -46,6 +48,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1rem;
+  gap: 0.5rem;
 }
 
 .service-badge {
@@ -132,6 +135,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+}
+
+.custom-bot-item:hover {
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+  transform: translateY(-2px);
 }
 
 .custom-bot-item strong {
@@ -155,6 +165,38 @@
   white-space: nowrap;
 }
 
+.service-dialog-box {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.service-dialog-box .dialog-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex-shrink: 0;
+}
+
+.service-dialog-box p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
 .discord-banner {
   background: var(--card-bg);
   backdrop-filter: blur(16px);
@@ -165,6 +207,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.discord-banner:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
 }
 
 .discord-info h2 {
@@ -180,6 +228,10 @@
 }
 
 @media (max-width: 768px) {
+  .services-hero { padding: 4rem 0 2.5rem; }
   .services-grid, .bot-grid, .custom-bot-list { grid-template-columns: 1fr; }
-  .discord-banner { flex-direction: column; align-items: flex-start; }
+  .service-card { padding: 1.5rem; }
+  .custom-bot-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .discord-banner { flex-direction: column; align-items: flex-start; padding: 1.75rem; }
+  .discord-banner .btn { width: 100%; justify-content: center; }
 }
