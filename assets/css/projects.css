@@ -10,8 +10,8 @@
   border-radius: 24px;
   padding: 2.5rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .main-project-card:hover {
@@ -108,7 +108,7 @@
   stroke-linecap: round;
   stroke-dasharray: 314;
   stroke-dashoffset: 314;
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .circular-text {
@@ -154,7 +154,7 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-main);
-  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-tags span:hover {
@@ -163,39 +163,7 @@
 }
 
 @media (max-width: 768px) {
-  .projects-hero { padding: 4rem 0 2.5rem; }
-  .main-project-card { padding: 1.75rem; }
-  .progress-wrapper { flex-direction: column; text-align: center; padding: 1.5rem; gap: 1.25rem; }
-  .project-title-group { flex-direction: column; text-align: center; gap: 1rem; }
+  .progress-wrapper { flex-direction: column; text-align: center; }
+  .project-title-group { flex-direction: column; text-align: center; }
   .project-badge-row { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
-}
-
-
-.main-project-card {
-  transform: translateZ(0);
-  transition:
-    transform 620ms var(--motion-ease),
-    border-color 420ms ease,
-    box-shadow 620ms var(--motion-ease);
-}
-
-.circular-fill {
-  transition: stroke-dashoffset 1.8s var(--motion-ease);
-  filter: drop-shadow(0 0 7px rgba(245, 158, 11, .22));
-}
-
-.progress-wrapper {
-  transition:
-    transform 520ms var(--motion-ease),
-    border-color 420ms ease,
-    background-color 420ms ease;
-}
-
-.progress-wrapper:hover {
-  transform: translate3d(0, -3px, 0);
-  border-color: var(--border-hover);
-}
-
-.project-tags span {
-  cursor: default;
 }
