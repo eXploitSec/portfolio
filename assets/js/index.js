@@ -1,20 +1,47 @@
 
 document.addEventListener('DOMContentLoaded', () => {
+  const navbarContainer = document.getElementById('navbarWrapper')?.parentElement;
+  function handleNavbarScroll() {
+    if (!navbarContainer) return;
+    if (window.scrollY > 20) {
+      navbarContainer.classList.add('scrolled');
+    } else {
+      navbarContainer.classList.remove('scrolled');
+    }
+  }
+  handleNavbarScroll();
+  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
 
+  function closeMenu() {
+    if (mobileMenu && menuToggle) {
+      mobileMenu.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    }
+  }
+
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mobileMenu.classList.toggle('open');
       menuToggle.classList.toggle('open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
     });
 
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        menuToggle.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
+        closeMenu();
       });
     });
   }
@@ -31,12 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const formatted = now.toLocaleTimeString('id-ID', {
       timeZone: 'Asia/Jakarta',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
+      second: '2-digit'
     });
     timeEl.textContent = `${formatted} WIB`;
   }
   updateLocalTime();
-  setInterval(updateLocalTime, 30000);
+  setInterval(updateLocalTime, 1000);
 
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
