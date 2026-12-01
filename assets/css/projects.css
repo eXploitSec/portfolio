@@ -169,3 +169,33 @@
   .project-title-group { flex-direction: column; text-align: center; gap: 1rem; }
   .project-badge-row { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
 }
+
+
+.main-project-card {
+  transform: translateZ(0);
+  transition:
+    transform 620ms var(--motion-ease),
+    border-color 420ms ease,
+    box-shadow 620ms var(--motion-ease);
+}
+
+.circular-fill {
+  transition: stroke-dashoffset 1.8s var(--motion-ease);
+  filter: drop-shadow(0 0 7px rgba(245, 158, 11, .22));
+}
+
+.progress-wrapper {
+  transition:
+    transform 520ms var(--motion-ease),
+    border-color 420ms ease,
+    background-color 420ms ease;
+}
+
+.progress-wrapper:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--border-hover);
+}
+
+.project-tags span {
+  cursor: default;
+}

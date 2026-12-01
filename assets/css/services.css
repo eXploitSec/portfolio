@@ -235,3 +235,50 @@
   .discord-banner { flex-direction: column; align-items: flex-start; padding: 1.75rem; }
   .discord-banner .btn { width: 100%; justify-content: center; }
 }
+
+
+.service-card,
+.custom-bot-item,
+.discord-banner {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(245, 158, 11, .075),
+    transparent 58%
+  );
+  transition: opacity 420ms ease;
+}
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover::after {
+  opacity: 1;
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.service-dialog-box .dialog-dot {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@media (hover: none) {
+  .service-card::after {
+    display: none;
+  }
+}

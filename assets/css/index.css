@@ -683,3 +683,292 @@ h1 {
   .connect-intro h2 { font-size: 1.65rem; }
   .footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.25rem; }
 }
+
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 220ms;
+  --motion-medium: 420ms;
+  --motion-slow: 720ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  isolation: isolate;
+}
+
+.navbar-container {
+  transition: padding 520ms var(--motion-ease);
+}
+
+.navbar-wrapper {
+  transition:
+    max-width 620ms var(--motion-ease),
+    height 620ms var(--motion-ease),
+    border-radius 620ms var(--motion-ease),
+    background 420ms ease,
+    border-color 420ms ease,
+    box-shadow 520ms var(--motion-ease);
+}
+
+.navbar-container.scrolled {
+  padding-inline: 1rem;
+}
+
+.navbar-container.scrolled .navbar-wrapper {
+  overflow: visible;
+}
+
+.navbar,
+.brand,
+.nav-links a,
+.menu-toggle,
+.mobile-menu,
+.menu-backdrop,
+.nav-cta,
+.btn,
+.top-btn,
+.social-item,
+.bento-card,
+.featured-banner,
+.pill,
+.reveal,
+.glass-orb {
+  will-change: transform, opacity;
+}
+
+.navbar-wrapper,
+.bento-card,
+.featured-banner,
+.connect-wrapper,
+.social-item,
+.service-card,
+.custom-bot-item,
+.main-project-card,
+.discord-banner {
+  transition-timing-function: var(--motion-ease);
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(4, 8, 16, 0.68);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 420ms var(--motion-ease), visibility 420ms;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+body.menu-open .menu-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.navbar-container,
+.navbar-wrapper,
+.navbar {
+  z-index: 1000;
+}
+
+.mobile-menu {
+  z-index: 1001;
+  transform: translate3d(0, -12px, 0) scale(.985);
+  transition:
+    opacity 420ms var(--motion-ease),
+    transform 520ms var(--motion-ease),
+    visibility 420ms;
+}
+
+.mobile-menu.open {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.mobile-menu a:not(.mobile-cta) {
+  transition:
+    color 240ms ease,
+    padding-left 360ms var(--motion-ease),
+    opacity 420ms var(--motion-ease),
+    transform 520ms var(--motion-ease);
+}
+
+.hero .status-pill {
+  animation: floatIn 850ms var(--motion-ease) both;
+}
+
+.hero h1 {
+  animation: floatIn 950ms 90ms var(--motion-ease) both;
+}
+
+.hero .hero-desc {
+  animation: floatIn 950ms 180ms var(--motion-ease) both;
+}
+
+.glass-orb {
+  animation: orbDrift 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  animation-delay: -8s;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 850ms var(--motion-ease),
+    transform 900ms var(--motion-ease),
+    filter 850ms var(--motion-ease);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+.bento-card,
+.featured-banner,
+.connect-wrapper,
+.social-item,
+.pill,
+.btn,
+.top-btn,
+.service-card,
+.custom-bot-item,
+.main-project-card,
+.discord-banner,
+.project-tags span {
+  transition:
+    transform 520ms var(--motion-ease),
+    border-color 420ms ease,
+    background-color 420ms ease,
+    box-shadow 520ms var(--motion-ease),
+    color 260ms ease;
+}
+
+.bento-card:hover,
+.service-card:hover,
+.custom-bot-item:hover,
+.main-project-card:hover,
+.discord-banner:hover {
+  transform: translate3d(0, -5px, 0);
+}
+
+.btn:active,
+.nav-cta:active,
+.top-btn:active,
+.menu-toggle:active {
+  transform: scale(.97);
+}
+
+.social-item:hover {
+  transform: translate3d(6px, 0, 0);
+}
+
+.social-item .arrow {
+  transition: transform 360ms var(--motion-ease);
+}
+
+.featured-banner,
+.connect-wrapper {
+  position: relative;
+}
+
+.pill,
+.project-tags span {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orbDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(24px, -18px, 0) scale(1.08); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover,
+  .service-card:hover,
+  .custom-bot-item:hover,
+  .main-project-card:hover,
+  .discord-banner:hover {
+    transform: translate3d(0, -5px, 0);
+  }
+
+  .pill:hover,
+  .project-tags span:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container.scrolled {
+    padding-inline: 0;
+  }
+
+  .navbar-container.scrolled .navbar-wrapper {
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .mobile-menu {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .reveal {
+    transform: translate3d(0, 18px, 0);
+    filter: none;
+  }
+
+  .social-item:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
