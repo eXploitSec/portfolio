@@ -8,43 +8,50 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/index.css" />
-
-  <link rel="icon" type="image/jpg" sizes="32x32" href="assets/img/20261107_172139.jpg">
-  <link rel="icon" type="image/jpg" sizes="16x16" href="assets/img/20261107_172139.jpg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/20261107_172139.jpg">
   <link rel="stylesheet" href="../css/projects.css" />
 </head>
 <body>
-  <header class="navbar-wrapper">
-    <nav class="navbar">
-      <a href="../../index.html" class="brand">
-        <span>engkq<span class="accent">.dev</span></span>
-      </a>
+  <div class="glass-orb orb-1"></div>
+  <div class="glass-orb orb-2"></div>
 
-      <div class="nav-links" id="navLinks">
-        <a href="../../index.html#about">About</a>
-        <a href="projects.html" class="active-link">Projects</a>
-        <a href="services.html">Services</a>
-        <a href="../../index.html#connect">Connect</a>
+  <div class="navbar-container">
+    <header class="navbar-wrapper" id="navbarWrapper">
+      <nav class="navbar">
+        <a href="../../index.html" class="brand">
+          <span>engkq<span class="accent">.dev</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="../../index.html#about">About</a>
+          <a href="projects.html" class="active-link">Projects</a>
+          <a href="services.html">Services</a>
+          <a href="../../index.html#connect">Connect</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+          <span class="mobile-menu-category">MENU NAVIGASI</span>
+          <a href="../../index.html#about">About Me</a>
+          <a href="projects.html" class="active-link">Projects</a>
+          <a href="services.html">Services</a>
+          <a href="../../index.html#connect">Get in Touch</a>
+          
+          <div class="mobile-menu-footer">
+            <a href="../../index.html" class="nav-cta mobile-cta">← Home</a>
+          </div>
+        </div>
       </div>
-
-      <div class="nav-actions">
-        <a href="../../index.html" class="nav-cta">← Home</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="../../index.html#about">About</a>
-      <a href="projects.html" class="active-link">Projects</a>
-      <a href="services.html">Services</a>
-      <a href="../../index.html#connect">Connect</a>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main class="container">
     <section class="projects-hero reveal">
@@ -77,15 +84,27 @@
           Sedang membangun server game SA-MP bernama <strong>Chronicles Roleplay</strong> - merancang system gameplay roleplay yang imersif, manajemen database pemain, optimasi server berbasis Linux, serta keamanan anti-cheat dan anti-exploit.
         </p>
 
-        <div class="progress-wrapper" data-progress="87">
-          <div class="progress-header">
+        <div class="progress-wrapper circular-layout" data-progress="87">
+          <div class="circular-progress-container">
+            <svg class="circular-progress-svg" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+              <circle class="circular-bg" cx="60" cy="60" r="50" />
+              <circle class="circular-fill" id="circularBar" cx="60" cy="60" r="50" stroke="url(#amberGrad)" />
+            </svg>
+            <div class="circular-text">
+              <span class="progress-value" id="progressPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="progress-details">
             <span class="progress-label">Build Progress</span>
-            <span class="progress-value" id="progressPercent">0%</span>
+            <p class="progress-note">Status: Tahap finalisasi inti feature, stress-test server dan persiapan release.</p>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
-          </div>
-          <p class="progress-note">Status: Tahap finalisasi inti feature, stress-test server dan persiapan release.</p>
         </div>
 
         <div class="project-tags">
